@@ -3,6 +3,21 @@
   "name": "GLB Swap",
   "version": "1.0.0",
   "description": "Swap a specific GLB loaded by a WebGL/three.js model viewer with a locally selected file. No CORS server, no userscript.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "GLB Swap",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
   "content_scripts": [
     {
       "matches": [
