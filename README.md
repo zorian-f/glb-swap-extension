@@ -1,14 +1,14 @@
 # GLB Swap (Chrome extension)
 
 Replaces a specific GLB loaded by a WebGL/three.js model viewer with a GLB you
-pick from your disk — **no local CORS server and no userscript needed.**
+pick from your disk.
 
 ## How it works
 
-| Concern | Handled by |
-|---------|------------|
-| Serving the local file (normally a CORS dev server) | The picked file is read in-browser. The `fetch` hook returns it as a synthesized `Response` (no network request → no CORS). The `XHR` hook points at a local `blob:` URL (same origin). |
-| Intercepting the model request (normally a userscript) | A `MAIN`-world content script installs the `fetch`/`XHR` hooks at `document_start`. |
+| Step | How |
+|------|-----|
+| Serving the local file | The picked file is read in-browser. The `fetch` hook returns it as a synthesized `Response`, and the `XHR` hook points at a local `blob:` URL (same origin). |
+| Intercepting the model request | A `MAIN`-world content script installs the `fetch`/`XHR` hooks at `document_start`. |
 
 Your selected file is saved in IndexedDB (per page origin), so it persists
 across reloads.
